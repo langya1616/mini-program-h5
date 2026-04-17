@@ -1,0 +1,562 @@
+/* ============================================
+   行情页面 - 设计优化版
+   设计原则：留白、圆角、层次、呼吸感
+   ============================================ */
+
+/* 页面容器 */
+.market-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 30%, #f1f5f9 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   头部卡片区域
+   核心改进：大圆角、内边距、卡片化
+   ============================================ */
+.header-card {
+  margin: 24rpx 24rpx 0;
+  background: linear-gradient(145deg, #10b981 0%, #059669 50%, #047857 100%);
+  border-radius: 28rpx;
+  box-shadow: 
+    0 8rpx 32rpx rgba(16, 185, 129, 0.25),
+    0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.header-inner {
+  padding: 36rpx 32rpx 32rpx;
+}
+
+/* 标题区域 */
+.title-area {
+  margin-bottom: 28rpx;
+}
+
+.main-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 1rpx;
+  margin-bottom: 8rpx;
+}
+
+.sub-title {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 400;
+}
+
+/* 搜索区域 */
+.search-area {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 0 24rpx;
+  height: 84rpx;
+  gap: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1f2937;
+  height: 84rpx;
+  line-height: 84rpx;
+}
+
+.placeholder-text {
+  color: #9ca3af;
+  font-size: 28rpx;
+}
+
+.clear-btn {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  border-radius: 50%;
+}
+
+.clear-icon {
+  font-size: 28rpx;
+  color: #6b7280;
+  line-height: 1;
+}
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  border-radius: 20rpx;
+  padding: 22rpx 36rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4rpx 16rpx rgba(5, 150, 105, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.search-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.search-btn:active {
+  transform: scale(0.97);
+}
+
+.search-btn:active::before {
+  left: 100%;
+}
+
+.btn-icon {
+  font-size: 28rpx;
+}
+
+.btn-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 热门搜索 */
+.hot-area {
+  margin-top: 4rpx;
+}
+
+.hot-label {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.label-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.hot-scroll {
+  white-space: nowrap;
+  margin: 0 -8rpx;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.hot-tags {
+  display: inline-flex;
+  gap: 16rpx;
+  padding: 0 8rpx;
+}
+
+.hot-tag {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 24rpx;
+  padding: 14rpx 28rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4rpx);
+}
+
+.tag-text {
+  font-size: 26rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ============================================
+   Tab切换 - 胶囊按钮设计
+   ============================================ */
+.tab-wrap {
+  padding: 24rpx 24rpx 0;
+}
+
+.tab-capsule {
+  display: flex;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 6rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 20rpx 0;
+  border-radius: 16rpx;
+  transition: all 0.25s ease;
+  
+  &.active {
+    &.market {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    &.origin {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+  }
+}
+
+.tab-text {
+  font-size: 28rpx;
+  color: #6b7280;
+  font-weight: 500;
+  
+  &.active {
+    color: #ffffff;
+    font-weight: 600;
+  }
+}
+
+/* ============================================
+   内容区域
+   ============================================ */
+.content-area {
+  flex: 1;
+  padding: 20rpx 24rpx;
+  
+  /* 隐藏滚动条 */
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.section-box {
+  margin-bottom: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 0 16rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.result-count {
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.status-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 16rpx;
+  
+  &.market {
+    background: rgba(16, 185, 129, 0.1);
+    .status-text { color: #059669; }
+  }
+  
+  &.origin {
+    background: rgba(245, 158, 11, 0.1);
+    .status-text { color: #d97706; }
+  }
+}
+
+.status-text {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+/* ============================================
+   价格卡片
+   ============================================ */
+.price-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.price-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx 32rpx;
+  box-shadow: 
+    0 2rpx 12rpx rgba(0, 0, 0, 0.04),
+    0 1rpx 4rpx rgba(0, 0, 0, 0.02);
+  border: 1rpx solid rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease;
+  
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 0 1rpx 6rpx rgba(0, 0, 0, 0.06);
+  }
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.herb-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.spec-tag {
+  font-size: 22rpx;
+  color: #059669;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  font-weight: 500;
+  
+  &.origin {
+    color: #d97706;
+    background: rgba(245, 158, 11, 0.1);
+  }
+}
+
+.card-right {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.price-num {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #059669;
+  
+  &.origin {
+    color: #d97706;
+  }
+}
+
+.price-unit {
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.location-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.location-text {
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.action-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.change-tag {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 10rpx 18rpx;
+  border-radius: 14rpx;
+  
+  &.up {
+    background: rgba(239, 68, 68, 0.08);
+    .change-text { color: #dc2626; }
+  }
+  
+  &.down {
+    background: rgba(34, 197, 94, 0.08);
+    .change-text { color: #16a34a; }
+  }
+  
+  &.stable {
+    background: rgba(107, 114, 128, 0.08);
+    .change-text { color: #6b7280; }
+  }
+}
+
+.change-text {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+/* ============================================
+   状态区域
+   ============================================ */
+.state-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80rpx 0;
+  background: #ffffff;
+  border-radius: 20rpx;
+}
+
+.state-text {
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+/* ============================================
+   涨跌榜区域
+   ============================================ */
+.rank-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  padding-bottom: 40rpx;
+}
+
+.rank-box {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.rank-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.rank-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.rank-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.rank-desc {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.rank-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: #f8fafc;
+  border-radius: 16rpx;
+  transition: all 0.2s ease;
+  
+  &:active {
+    transform: scale(0.98);
+    background: #f1f5f9;
+  }
+}
+
+.rank-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.rank-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.rank-market {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.rank-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.rank-price {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #374151;
+}
+
+.rank-change {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 10rpx 18rpx;
+  border-radius: 14rpx;
+  
+  &.up {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  }
+  
+  &.down {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  }
+}
+
+.rank-change-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+}

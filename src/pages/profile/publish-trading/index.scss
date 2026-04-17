@@ -1,0 +1,332 @@
+.publish-trading-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf4 30%, #f9fafb 100%);
+  padding-bottom: 160rpx;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ============ 导航栏 - 参考采销页面风格 ============ */
+.header-section {
+  margin: 20rpx 20rpx 16rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  padding: 32rpx 24rpx;
+  border-radius: 24rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(16, 185, 129, 0.3);
+}
+
+.header-section::before {
+  content: '';
+  position: absolute;
+  top: -60rpx;
+  right: -20rpx;
+  width: 160rpx;
+  height: 160rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.header-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  margin-top: 8rpx;
+}
+
+/* ============ 类型切换 - 参考采销页面设计风格 ============ */
+.type-switcher {
+  margin: 0 20rpx 16rpx;
+}
+
+.type-tabs {
+  display: flex;
+  background: #ffffff;
+  padding: 6rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  gap: 6rpx;
+}
+
+.type-tab {
+  flex: 1;
+  padding: 20rpx 0;
+  text-align: center;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+}
+
+/* 供应标签激活 - 绿色系 */
+.type-tab.active.supply {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.4);
+}
+
+/* 求购标签激活 - 橙色系 */
+.type-tab.active.demand {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  box-shadow: 0 4rpx 16rpx rgba(249, 115, 22, 0.4);
+}
+
+.type-tab-icon {
+  display: block;
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.type-tab-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.type-tab.active .type-tab-text {
+  color: #ffffff;
+}
+
+.login-required {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40rpx;
+}
+
+.login-required-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.5;
+}
+
+.login-required-text {
+  font-size: 28rpx;
+  color: #6b7280;
+  margin-bottom: 32rpx;
+}
+
+.login-button {
+  width: 320rpx;
+  height: 88rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  transition: transform 0.15s ease;
+}
+
+.login-button:active {
+  transform: scale(0.97);
+}
+
+
+
+/* ============ 表单区域 ============ */
+.publish-form {
+  padding: 0 24rpx;
+}
+
+.form-section {
+  background: #ffffff;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.form-section-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 20rpx;
+}
+
+.form-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.form-row .form-item {
+  flex: 1;
+}
+
+.form-item {
+  margin-bottom: 20rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #4b5563;
+  margin-bottom: 8rpx;
+}
+
+.form-input {
+  height: 80rpx;
+  background: #f9fafb;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  display: flex;
+  align-items: center;
+  border: 1rpx solid #e5e7eb;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus-within {
+  border-color: #10b981;
+  background: #ffffff;
+}
+
+.form-input-text {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  color: #1f2937;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+
+.form-input-placeholder {
+  flex: 1;
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+.form-textarea {
+  min-height: 200rpx;
+  background: #f9fafb;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  border: 1rpx solid #e5e7eb;
+  transition: border-color 0.2s ease;
+}
+
+.form-textarea:focus-within {
+  border-color: #10b981;
+  background: #ffffff;
+}
+
+.form-textarea-input {
+  width: 100%;
+  min-height: 160rpx;
+  font-size: 28rpx;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.form-textarea-placeholder {
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+/* ============ 要求勾选项 ============ */
+.requirements-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.requirement-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  background: #f9fafb;
+  border-radius: 12rpx;
+  border: 2rpx solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.requirement-item:active {
+  transform: scale(0.97);
+}
+
+.requirement-item.checked {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border-color: #10b981;
+}
+
+.checkbox-box {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #d1d5db;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+  transition: all 0.2s ease;
+}
+
+.checkbox-box.checked {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: #059669;
+}
+
+.checkbox-icon {
+  font-size: 24rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.requirement-label {
+  font-size: 26rpx;
+  color: #374151;
+  white-space: nowrap;
+}
+
+/* ============ 发布按钮 ============ */
+.publish-button-container {
+  margin-top: 32rpx;
+  padding: 0 24rpx;
+}
+
+.publish-button {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.publish-button:active {
+  transform: scale(0.98);
+  opacity: 0.95;
+}
+
+.publish-button.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ============ 底部安全区 ============ */
+.bottom-spacer {
+  height: 32rpx;
+}

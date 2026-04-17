@@ -1,0 +1,351 @@
+.trading-detail-page {
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+/* 采购详情页 - 橙色背景 */
+.trading-detail-page.demand {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 30%, #f5f5f5 100%);
+}
+
+/* 供应详情页 - 绿色背景 */
+.trading-detail-page.supply {
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 30%, #f5f5f5 100%);
+}
+
+/* 加载和空状态 */
+.loading-container,
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 40rpx;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #e5e7eb;
+  border-top-color: #f97316;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 24rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #6b7280;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #6b7280;
+}
+
+/* 导航栏 */
+.nav-header {
+  padding: 40rpx 32rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 采购详情页 - 橙色导航栏 */
+.nav-header.demand {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+
+/* 供应详情页 - 绿色导航栏 */
+.nav-header.supply {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.nav-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* 详情区块 */
+.detail-section {
+  background: #ffffff;
+  margin: 20rpx;
+  padding: 32rpx;
+  border-radius: 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid #f3f4f6;
+}
+
+/* 信息网格 */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #6b7280;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #111827;
+}
+
+.info-value.herb-name {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+/* 采购详情页 - 药材名称橙色 */
+.info-value.herb-name.demand {
+  color: #ea580c;
+}
+
+/* 供应详情页 - 药材名称绿色 */
+.info-value.herb-name.supply {
+  color: #059669;
+}
+
+.info-value.price {
+  color: #f59e0b;
+}
+
+.info-value.highlight {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+/* 采购详情页 - 数量橙色 */
+.info-value.highlight.demand {
+  color: #ea580c;
+}
+
+/* 供应详情页 - 数量绿色 */
+.info-value.highlight.supply {
+  color: #059669;
+}
+
+/* 照片网格 */
+.photos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.photo-item {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+
+.photo-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 要求标签 */
+.requirements-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.requirement-tag {
+  padding: 12rpx 24rpx;
+  border-radius: 8rpx;
+}
+
+/* 采购详情页 - 要求标签橙色 */
+.requirement-tag.demand {
+  background: #fff7ed;
+}
+
+/* 供应详情页 - 要求标签绿色 */
+.requirement-tag.supply {
+  background: #ecfdf5;
+}
+
+.requirement-text {
+  font-size: 28rpx;
+}
+
+/* 采购详情页 - 要求文字橙色 */
+.requirement-text.demand {
+  color: #ea580c;
+}
+
+/* 供应详情页 - 要求文字绿色 */
+.requirement-text.supply {
+  color: #059669;
+}
+
+/* 备注说明 */
+.description-text {
+  font-size: 30rpx;
+  color: #374151;
+  line-height: 1.6;
+}
+
+/* 联系信息 */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+}
+
+/* 公司名称样式 */
+.company-name-item {
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+  margin-bottom: 8rpx;
+}
+
+.contact-value.company-name {
+  font-size: 32rpx;
+  color: #10b981;
+  font-weight: 600;
+}
+
+.contact-label {
+  font-size: 28rpx;
+  color: #6b7280;
+  width: 160rpx;
+}
+
+.contact-value {
+  font-size: 30rpx;
+  color: #111827;
+  font-weight: 500;
+}
+
+.contact-value.phone {
+  font-weight: 600;
+}
+
+/* 采购详情页 - 电话橙色 */
+.contact-value.phone.demand {
+  color: #ea580c;
+}
+
+/* 供应详情页 - 电话绿色 */
+.contact-value.phone.supply {
+  color: #10b981;
+}
+
+/* 底部操作栏 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  gap: 20rpx;
+}
+
+.quote-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  padding: 28rpx;
+  border-radius: 12rpx;
+}
+
+.quote-icon {
+  font-size: 36rpx;
+}
+
+.quote-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.inquiry-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  padding: 28rpx;
+  border-radius: 12rpx;
+}
+
+.inquiry-icon {
+  font-size: 36rpx;
+}
+
+.inquiry-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.call-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 28rpx;
+  border-radius: 12rpx;
+}
+
+/* 采购详情页 - 拨打电话按钮橙色 */
+.call-button.demand {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+
+/* 供应详情页 - 拨打电话按钮绿色 */
+.call-button.supply {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.call-icon {
+  font-size: 36rpx;
+}
+
+.call-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+}

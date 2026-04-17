@@ -1,0 +1,788 @@
+.trading-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf4 30%, #f9fafb 100%);
+}
+
+/* 隐藏滚动条 */
+.trading-page::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============ 顶部标题区 ============ */
+.header-section {
+  margin: 20rpx 20rpx 16rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  padding: 32rpx 24rpx;
+  border-radius: 24rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(16, 185, 129, 0.3);
+}
+
+.header-section::before {
+  content: '';
+  position: absolute;
+  top: -60rpx;
+  right: -20rpx;
+  width: 160rpx;
+  height: 160rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.header-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  margin-top: 8rpx;
+}
+
+/* ============ 类型切换 ============ */
+.type-switcher {
+  margin: 0 20rpx 16rpx;
+}
+
+.type-tabs {
+  display: flex;
+  background: #ffffff;
+  padding: 6rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  gap: 6rpx;
+}
+
+.type-tab {
+  flex: 1;
+  padding: 20rpx 0;
+  text-align: center;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+}
+
+/* 采购标签激活 - 橙色系 */
+.type-tab.active.demand {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  box-shadow: 0 4rpx 16rpx rgba(249, 115, 22, 0.4);
+}
+
+/* 供应标签激活 - 绿色系 */
+.type-tab.active.supply {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.4);
+}
+
+.type-tab-icon {
+  display: block;
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.type-tab-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.type-tab.active .type-tab-text {
+  color: #ffffff;
+}
+
+.type-tab-count {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8rpx;
+}
+
+.type-tab-count-num {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.type-tab-count-unit {
+  font-size: 24rpx;
+  color: #10b981;
+  margin-left: 4rpx;
+}
+
+.type-tab.active .type-tab-count-num,
+.type-tab.active .type-tab-count-unit {
+  color: #ffffff;
+}
+
+/* ============ 搜索区域 ============ */
+.search-section {
+  margin: 0 20rpx 16rpx;
+}
+
+.search-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.search-row {
+  display: flex;
+  gap: 12rpx;
+  align-items: flex-end;
+}
+
+.search-input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.search-input-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #374151;
+}
+
+.search-input-box {
+  background: #f3f4f6;
+  border-radius: 12rpx;
+  padding: 0 16rpx;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.search-input-box:focus-within {
+  border-color: #10b981;
+  background: #ffffff;
+}
+
+.search-input {
+  width: 100%;
+  height: 76rpx;
+  line-height: 76rpx;
+  font-size: 30rpx;
+  color: #1f2937;
+  background: transparent;
+}
+
+.search-input::placeholder {
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+.search-button {
+  width: 120rpx;
+  height: 76rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 12rpx rgba(16, 185, 129, 0.25);
+}
+
+.search-button-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ============ 列表区域 ============ */
+.posts-list {
+  padding: 0 20rpx 160rpx;
+}
+
+/* ============ 卡片主体 - 紧凑设计 ============ */
+.post-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* 卡片头部 - 根据类型区分背景色 */
+.post-card-header {
+  padding: 16rpx 24rpx 12rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1rpx solid #f3f4f6;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 采购卡片头部 - 淡橙色背景 */
+.post-card:has(.post-type-badge.demand) .post-card-header {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border-bottom-color: #fed7aa;
+}
+
+/* 供应卡片头部 - 淡绿色背景 */
+.post-card:has(.post-type-badge.supply) .post-card-header {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border-bottom-color: #a7f3d0;
+}
+
+.post-title-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.post-type-badge {
+  padding: 8rpx 20rpx;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+/* 采购信息 - 橙色系 */
+.post-type-badge.demand {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: 0 4rpx 12rpx rgba(249, 115, 22, 0.35);
+}
+
+/* 供应信息 - 绿色系 */
+.post-type-badge.supply {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 4rpx 12rpx rgba(16, 185, 129, 0.35);
+}
+
+.post-herb-name {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* 收藏按钮 */
+.favorite-btn-wrap {
+  padding: 4rpx;
+}
+
+/* 卡片核心信息 - 数量和价格突出 */
+.post-core-info {
+  padding: 16rpx 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  background: #fafafa;
+}
+
+/* 采购卡片核心信息 - 淡橙色背景 */
+.post-card:has(.post-type-badge.demand) .post-core-info {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+}
+
+/* 供应卡片核心信息 - 淡绿色背景 */
+.post-card:has(.post-type-badge.supply) .post-core-info {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+}
+
+.core-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.core-label {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+.core-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ea580c;
+}
+
+.core-unit {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+.price-value {
+  color: #dc2626;
+}
+
+/* 联系信息 - 直接展示 */
+.post-contact-section {
+  padding: 16rpx 24rpx;
+  background: #f8fafc;
+  border-top: 1rpx solid #e2e8f0;
+  border-bottom: 1rpx solid #e2e8f0;
+}
+
+/* 采购卡片联系信息 - 淡橙色背景 */
+.post-card:has(.post-type-badge.demand) .post-contact-section {
+  background: #fff7ed;
+  border-top-color: #fed7aa;
+  border-bottom-color: #fed7aa;
+}
+
+/* 供应卡片联系信息 - 淡绿色背景 */
+.post-card:has(.post-type-badge.supply) .post-contact-section {
+  background: #f0fdf4;
+  border-top-color: #d1fae5;
+  border-bottom-color: #d1fae5;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.contact-icon {
+  font-size: 28rpx;
+}
+
+.contact-label {
+  font-size: 26rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.contact-value {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #059669;
+}
+
+.phone-value {
+  color: #2563eb;
+}
+
+/* 拨打按钮 */
+.call-btn {
+  margin-left: auto;
+  padding: 10rpx 20rpx;
+  background: #64748b;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  transition: all 0.2s ease;
+}
+
+/* 采购卡片拨打按钮 - 橙色 */
+.post-card:has(.post-type-badge.demand) .call-btn {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  box-shadow: 0 4rpx 12rpx rgba(249, 115, 22, 0.35);
+}
+
+/* 供应卡片拨打按钮 - 绿色 */
+.post-card:has(.post-type-badge.supply) .call-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 12rpx rgba(16, 185, 129, 0.35);
+}
+
+.call-icon {
+  font-size: 24rpx;
+}
+
+.call-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* 其他信息 */
+.post-extra-info {
+  padding: 16rpx 24rpx;
+}
+
+.extra-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.extra-row:last-child {
+  margin-bottom: 0;
+}
+
+.extra-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.extra-icon {
+  font-size: 24rpx;
+}
+
+.extra-label {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+.extra-value {
+  font-size: 28rpx;
+  color: #374151;
+  font-weight: 500;
+}
+
+/* 要求标签 */
+.requirements-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 12rpx;
+}
+
+.requirements-label {
+  font-size: 26rpx;
+  color: #6b7280;
+  margin-right: 4rpx;
+}
+
+.requirement-tag {
+  padding: 6rpx 14rpx;
+  background: rgba(16, 185, 129, 0.12);
+  border-radius: 8rpx;
+}
+
+.requirement-tag-text {
+  font-size: 24rpx;
+  color: #059669;
+  font-weight: 500;
+}
+
+/* 卡片底部 - 时间和备注 */
+.post-card-footer {
+  padding: 12rpx 24rpx;
+  background: #f9fafb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.post-time {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.post-description {
+  font-size: 26rpx;
+  color: #4b5563;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============ 必填信息展示 ============ */
+.post-required-info {
+  padding: 12rpx 24rpx;
+}
+
+.required-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10rpx 0;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.required-row:last-child {
+  border-bottom: none;
+}
+
+.required-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.required-label {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+.required-value {
+  font-size: 28rpx;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.required-value.highlight {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+/* 采购信息 - 数量橙色 */
+.post-card:has(.post-type-badge.demand) .required-value.highlight {
+  color: #ea580c;
+}
+
+/* 供应信息 - 数量绿色 */
+.post-card:has(.post-type-badge.supply) .required-value.highlight {
+  color: #059669;
+}
+
+.required-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  flex: 1;
+}
+
+/* 要求标签基础样式 */
+.required-tags .requirement-tag {
+  padding: 8rpx 16rpx;
+  border-radius: 10rpx;
+}
+
+.required-tags .requirement-tag-text {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+/* 采购信息 - 要求标签橙色 */
+.post-card:has(.post-type-badge.demand) .required-tags .requirement-tag {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(234, 88, 12, 0.15) 100%);
+}
+
+.post-card:has(.post-type-badge.demand) .required-tags .requirement-tag-text {
+  color: #ea580c;
+}
+
+/* 供应信息 - 要求标签绿色 */
+.post-card:has(.post-type-badge.supply) .required-tags .requirement-tag {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.15) 100%);
+}
+
+.post-card:has(.post-type-badge.supply) .required-tags .requirement-tag-text {
+  color: #059669;
+}
+
+/* ============ 选填信息展示 ============ */
+.post-optional-info {
+  padding: 12rpx 24rpx;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.optional-item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.optional-item.date-item {
+  text-align: right;
+}
+
+.optional-label {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.optional-value {
+  font-size: 26rpx;
+  color: #374151;
+  font-weight: 500;
+}
+
+.optional-value.price {
+  font-size: 28rpx;
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* ============ 底部信息（公司名称 + 查看详情） ============ */
+.post-footer {
+  padding: 12rpx 24rpx;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border-top: 1rpx solid #d1fae5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.post-card:has(.post-type-badge.demand) .post-footer {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border-top-color: #fed7aa;
+}
+
+.company-name {
+  font-size: 24rpx;
+  color: #6b7280;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 60%;
+}
+
+.hint-text {
+  font-size: 26rpx;
+  color: #059669;
+  font-weight: 500;
+}
+
+.post-card:has(.post-type-badge.demand) .hint-text {
+  color: #ea580c;
+}
+
+/* ============ 加载和空状态 ============ */
+.loading-container,
+.empty-container {
+  padding: 120rpx 40rpx;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #e5e7eb;
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 24rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 30rpx;
+  color: #6b7280;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #6b7280;
+  margin-bottom: 8rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+/* ============ 照片展示 ============ */
+.post-photos-section {
+  padding: 16rpx 24rpx;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.photos-label {
+  display: block;
+  font-size: 26rpx;
+  color: #6b7280;
+  margin-bottom: 12rpx;
+}
+
+.photos-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.photo-item {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+
+.photo-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============ 底部发布按钮 ============ */
+.publish-button-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16rpx 20rpx 32rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 40%);
+  z-index: 100;
+}
+
+.publish-button {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border-radius: 16rpx;
+  border: none;
+  font-size: 32rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(16, 185, 129, 0.35);
+}
+
+/* ============ 动画 ============ */
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(30rpx) scale(0.96);
+  }
+  60% {
+    transform: translateY(-4rpx) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.post-card {
+  opacity: 0;
+  animation: slideUpFade 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* 依次出现的动效 - 前10张卡片 */
+.post-card:nth-child(1) { animation-delay: 0.05s; }
+.post-card:nth-child(2) { animation-delay: 0.1s; }
+.post-card:nth-child(3) { animation-delay: 0.15s; }
+.post-card:nth-child(4) { animation-delay: 0.2s; }
+.post-card:nth-child(5) { animation-delay: 0.25s; }
+.post-card:nth-child(6) { animation-delay: 0.3s; }
+.post-card:nth-child(7) { animation-delay: 0.35s; }
+.post-card:nth-child(8) { animation-delay: 0.4s; }
+.post-card:nth-child(9) { animation-delay: 0.45s; }
+.post-card:nth-child(10) { animation-delay: 0.5s; }

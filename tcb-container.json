@@ -1,0 +1,19 @@
+{
+  "containerPort": 3000,
+  "minNum": 0,
+  "maxNum": 5,
+  "cpu": 0.25,
+  "mem": 0.5,
+  "policyType": "cpu",
+  "policyThreshold": 60,
+  "envParams": {
+    "SUPABASE_URL": "postgresql://postgres:zB7MNcPCOD772wf8l3@cp-gutsy-sunup-8e4a20db.pg4.aidap-global.cn-beijing.volces.com:5432/postgres?sslmode=require&channel_binding=require",
+    "WECHAT_APPID": "wx5ce2828e2a25a41d",
+    "WECHAT_SECRET": "e8979d08870f1ecddb0cb16f559f8105",
+    "NODE_ENV": "production",
+    "PORT": "3000"
+  },
+  "customLogs": "stdout",
+  "dataBaseName": "",
+  "executeSQLs": []
+}

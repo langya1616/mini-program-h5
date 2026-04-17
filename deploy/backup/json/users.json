@@ -1,0 +1,156 @@
+[
+  {
+    "id": 21,
+    "phone": "13800138000",
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": null,
+    "created_at": "2026-03-28T21:12:40.548206",
+    "updated_at": "2026-03-28T21:12:40.548206"
+  },
+  {
+    "id": 46,
+    "phone": "13900139000",
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": null,
+    "created_at": "2026-03-31T23:11:36.494359",
+    "updated_at": "2026-03-31T23:11:36.494359"
+  },
+  {
+    "id": 48,
+    "phone": null,
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F19vYSPyBalZpkyS44IdeyvA",
+    "created_at": "2026-04-01T08:45:03.225312",
+    "updated_at": "2026-04-01T08:45:03.225312"
+  },
+  {
+    "id": 49,
+    "phone": "15791937993",
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F128kZWBlLSJXJWuANXRFSoM",
+    "created_at": "2026-04-01T08:46:13.881756",
+    "updated_at": "2026-04-01T08:46:13.881756"
+  },
+  {
+    "id": 50,
+    "phone": null,
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F167e6k1f4hTzzPvr3AiOyIk",
+    "created_at": "2026-04-01T09:03:53.351506",
+    "updated_at": "2026-04-01T09:03:53.351506"
+  },
+  {
+    "id": 51,
+    "phone": null,
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F1yB4H_x8TYLJQurBWKPnWlo",
+    "created_at": "2026-04-01T09:49:41.979942",
+    "updated_at": "2026-04-01T09:49:41.979942"
+  },
+  {
+    "id": 52,
+    "phone": null,
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F15gRI-ZrjALa6Jh4Eeqg9q8",
+    "created_at": "2026-04-01T09:53:22.486558",
+    "updated_at": "2026-04-01T09:53:22.486558"
+  },
+  {
+    "id": 53,
+    "phone": null,
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F1_vXEzXXlNeLPVYz2-n0PbE",
+    "created_at": "2026-04-01T23:55:20.781375",
+    "updated_at": "2026-04-01T23:55:20.781375"
+  },
+  {
+    "id": 54,
+    "phone": null,
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F10z3qQhVrZbWElwqwpVUn3Q",
+    "created_at": "2026-04-03T08:52:51.60374",
+    "updated_at": "2026-04-03T08:52:51.60374"
+  },
+  {
+    "id": 55,
+    "phone": null,
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F1-vZ8LtkobKkoOTghOLNRzY",
+    "created_at": "2026-04-04T23:39:01.435498",
+    "updated_at": "2026-04-04T23:39:01.435498"
+  },
+  {
+    "id": 60,
+    "phone": "18071101232",
+    "password_hash": null,
+    "role": "admin",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F17ozqGgMErZ5pUUVs-q_-CY",
+    "created_at": "2026-04-05T10:20:25.70015",
+    "updated_at": "2026-04-05T10:20:25.70015"
+  },
+  {
+    "id": 61,
+    "phone": "18611019595",
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F1_15YcItCW9Lz5DydRspGAc",
+    "created_at": "2026-04-09T10:08:37.473075",
+    "updated_at": "2026-04-09T10:08:37.473075"
+  },
+  {
+    "id": 62,
+    "phone": null,
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F17S7CfPjxDxIWR8iivQWCJk",
+    "created_at": "2026-04-12T09:00:02.344877",
+    "updated_at": "2026-04-12T09:00:02.344877"
+  },
+  {
+    "id": 63,
+    "phone": "18970129440",
+    "password_hash": null,
+    "role": "guest",
+    "query_count": 0,
+    "is_active": true,
+    "openid": "o-a6F166WgMQK2MjWVNW9rGOYL38",
+    "created_at": "2026-04-14T16:50:07.556498",
+    "updated_at": "2026-04-14T16:50:07.556498"
+  }
+]

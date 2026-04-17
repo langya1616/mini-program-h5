@@ -1,0 +1,443 @@
+.my-quotes-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 30%, #f9fafb 100%);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 140rpx;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ 导航栏 - 绿色主题 ============ */
+.header-section {
+  margin: 20rpx 20rpx 16rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  padding: 32rpx 24rpx;
+  border-radius: 24rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(16, 185, 129, 0.3);
+}
+
+.header-section::before {
+  content: '';
+  position: absolute;
+  top: -60rpx;
+  right: -20rpx;
+  width: 160rpx;
+  height: 160rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.header-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  margin-top: 8rpx;
+}
+
+/* ============ Tab切换 ============ */
+.tab-container {
+  display: flex;
+  background: #ffffff;
+  padding: 12rpx 32rpx;
+  gap: 16rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 24rpx;
+  border-radius: 20rpx;
+  background: #f3f4f6;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.tab-item:active {
+  transform: scale(0.97);
+}
+
+.tab-item.active {
+  color: #ffffff;
+}
+
+/* 收到报价（我采购）- 绿色 */
+.tab-item.active.quotes {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+/* 收到询价（我供应）- 橙色 */
+.tab-item.active.inquiries {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+
+.tab-text {
+  font-size: 28rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.tab-item.active .tab-text {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tab-badge {
+  margin-left: 8rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 10rpx;
+}
+
+.tab-badge.quotes {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tab-badge.inquiries {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.badge-text {
+  font-size: 22rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ============ 内容区 ============ */
+.content-container {
+  flex: 1;
+  padding: 20rpx 32rpx;
+}
+
+/* ============ 加载和空状态 ============ */
+.loading-container,
+.empty-container {
+  padding: 80rpx 32rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 3rpx solid #e5e7eb;
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #6b7280;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #6b7280;
+  margin-bottom: 8rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+/* ============ 列表样式 ============ */
+.quotes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.quote-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quote-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.quote-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.type-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+/* 收到报价 - 绿色 */
+.type-tag.quotes {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+/* 收到询价 - 橙色 */
+.type-tag.inquiries {
+  background: rgba(249, 115, 22, 0.1);
+}
+
+.type-tag-text {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.type-tag.quotes .type-tag-text {
+  color: #059669;
+}
+
+.type-tag.inquiries .type-tag-text {
+  color: #ea580c;
+}
+
+.herb-name-header {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.status-tag-text {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.status-pending {
+  background: #fef3c7;
+}
+
+.status-pending .status-tag-text {
+  color: #92400e;
+}
+
+.status-accepted {
+  background: #d1fae5;
+}
+
+.status-accepted .status-tag-text {
+  color: #065f46;
+}
+
+.status-rejected {
+  background: #fee2e2;
+}
+
+.status-rejected .status-tag-text {
+  color: #991b1b;
+}
+
+.status-expired {
+  background: #f3f4f6;
+}
+
+.status-expired .status-tag-text {
+  color: #6b7280;
+}
+
+/* ============ 信息行 - 单行显示 ============ */
+.info-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.info-text {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+.info-text.highlight {
+  font-weight: 600;
+  color: #059669;
+}
+
+.info-text.price {
+  font-weight: 600;
+  color: #dc2626;
+}
+
+/* ============ 联系信息行 ============ */
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16rpx;
+  padding: 12rpx 0;
+}
+
+.info-text.phone {
+  color: #2563eb;
+}
+
+.call-btn-small {
+  padding: 6rpx 16rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 8rpx;
+}
+
+.call-btn-small-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* ============ 备注行 ============ */
+.description-row {
+  padding: 12rpx 0;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.description-label {
+  font-size: 26rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.description-text {
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.5;
+}
+
+/* ============ 时间 ============ */
+.time-text {
+  font-size: 22rpx;
+  color: #9ca3af;
+  margin-bottom: 16rpx;
+}
+
+/* ============ 操作按钮 ============ */
+.action-buttons {
+  display: flex;
+  gap: 12rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.accept-btn,
+.reject-btn,
+.delete-btn {
+  flex: 1;
+  padding: 16rpx 0;
+  border-radius: 12rpx;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+
+.accept-btn:active,
+.reject-btn:active,
+.delete-btn:active {
+  transform: scale(0.97);
+}
+
+.accept-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.accept-btn-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.reject-btn {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.reject-btn-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #dc2626;
+}
+
+.delete-btn {
+  background: #f3f4f6;
+}
+
+.delete-btn-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* ============ 底部按钮 - 绿色 ============ */
+.bottom-btn-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16rpx 32rpx;
+  background: #ffffff;
+  border-top: 1rpx solid #f3f4f6;
+  z-index: 100;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.bottom-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 12rpx;
+  padding: 24rpx 0;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+
+.bottom-btn:active {
+  transform: scale(0.98);
+}
+
+.bottom-btn-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+}

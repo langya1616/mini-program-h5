@@ -1,0 +1,228 @@
+/* ============ 页面容器 ============ */
+.share-build-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 40%);
+}
+
+/* ============ 头部 ============ */
+.header-section {
+  padding: 120rpx 32rpx 32rpx;
+  text-align: center;
+}
+
+.header-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #065f46;
+  margin-bottom: 12rpx;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #6b7280;
+}
+
+/* ============ 表单容器 ============ */
+.form-container {
+  padding: 0 24rpx;
+}
+
+.form-group {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #374151;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.required {
+  color: #ef4444;
+}
+
+/* ============ 单选框 ============ */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.radio-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 20rpx;
+  background: #ffffff;
+  border: 2rpx solid #e5e7eb;
+  border-radius: 12rpx;
+}
+
+.radio-label {
+  font-size: 28rpx;
+  color: #374151;
+  margin-left: 12rpx;
+}
+
+/* ============ 输入框 ============ */
+.input-wrapper {
+  background: #ffffff;
+  border: 2rpx solid #e5e7eb;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.input {
+  font-size: 28rpx;
+  color: #1f2937;
+  width: 100%;
+}
+
+.input-hint {
+  display: block;
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin-top: 12rpx;
+}
+
+/* ============ 文本域 ============ */
+.textarea-wrapper {
+  background: #ffffff;
+  border: 2rpx solid #e5e7eb;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.textarea {
+  font-size: 28rpx;
+  color: #1f2937;
+  width: 100%;
+  min-height: 200rpx;
+}
+
+/* ============ 文件上传 ============ */
+.upload-area {
+  background: #ffffff;
+  border: 2rpx dashed #d1d5db;
+  border-radius: 12rpx;
+  padding: 40rpx 20rpx;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.upload-area:active {
+  background: #f9fafb;
+  border-color: #10b981;
+}
+
+.upload-area.uploading {
+  background: #f9fafb;
+  pointer-events: none;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.upload-icon {
+  font-size: 60rpx;
+  margin-bottom: 16rpx;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #374151;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.upload-hint {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.file-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.file-name {
+  font-size: 28rpx;
+  color: #065f46;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.change-text {
+  font-size: 24rpx;
+  color: #10b981;
+}
+
+/* ============ 提交按钮 ============ */
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 16rpx;
+  margin-top: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.3);
+  transition: all 0.2s ease;
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 6rpx 20rpx rgba(16, 185, 129, 0.4);
+}
+
+.submit-text {
+  font-size: 32rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ============ 提示信息 ============ */
+.tips-section {
+  margin-top: 40rpx;
+  padding: 24rpx;
+  background: #f0fdf4;
+  border-radius: 12rpx;
+  border: 1rpx solid #d1fae5;
+}
+
+.tips-title {
+  display: block;
+  font-size: 28rpx;
+  color: #065f46;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.tips-item {
+  display: block;
+  font-size: 26rpx;
+  color: #059669;
+  line-height: 1.8;
+}
+
+/* ============ 底部间距 ============ */
+.bottom-spacer {
+  height: 60rpx;
+}

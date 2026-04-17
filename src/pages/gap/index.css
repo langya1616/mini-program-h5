@@ -1,0 +1,99 @@
+/* GAP基地卡片样式 - 悬浮效果 */
+.gap-card {
+  animation: cardSlideIn 0.5s ease-out forwards, floatUp 0.6s ease-out 0.3s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.08),
+    0 20px 48px rgba(0, 0, 0, 0.12),
+    0 1px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 卡片依次出现动画 */
+@keyframes cardSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 悬浮上升效果 */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    box-shadow: 
+      0 10px 25px rgba(0, 0, 0, 0.08),
+      0 20px 48px rgba(0, 0, 0, 0.12),
+      0 1px 4px rgba(0, 0, 0, 0.05);
+  }
+  100% {
+    transform: translateY(-4px);
+    box-shadow: 
+      0 16px 35px rgba(0, 0, 0, 0.1),
+      0 30px 60px rgba(0, 0, 0, 0.15),
+      0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* 为每个卡片添加延迟，实现依次出现效果 */
+.gap-card:nth-child(1) { animation-delay: 0.1s, 0.4s; }
+.gap-card:nth-child(2) { animation-delay: 0.15s, 0.45s; }
+.gap-card:nth-child(3) { animation-delay: 0.2s, 0.5s; }
+.gap-card:nth-child(4) { animation-delay: 0.25s, 0.55s; }
+.gap-card:nth-child(5) { animation-delay: 0.3s, 0.6s; }
+.gap-card:nth-child(6) { animation-delay: 0.35s, 0.65s; }
+.gap-card:nth-child(7) { animation-delay: 0.4s, 0.7s; }
+.gap-card:nth-child(8) { animation-delay: 0.45s, 0.75s; }
+.gap-card:nth-child(9) { animation-delay: 0.5s, 0.8s; }
+.gap-card:nth-child(10) { animation-delay: 0.55s, 0.85s; }
+
+/* GAP基地信息列表样式 */
+.gap-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gap-info-row {
+  display: flex;
+  align-items: flex-start;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.gap-info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.gap-info-label {
+  flex-shrink: 0;
+  width: 140px;
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.5;
+  padding-right: 8px;
+}
+
+.gap-info-value {
+  flex: 1;
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.gap-info-value.font-medium {
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.gap-info-value.leading-relaxed {
+  line-height: 1.8;
+}

@@ -1,0 +1,66 @@
+{
+  "miniprogramRoot": "./dist",
+  "projectname": "zhi-lian-ben-cao",
+  "description": "智链本草 - 全国道地药材数据查询小程序",
+  "appid": "wx5ce2828e2a25a41d",
+  "setting": {
+    "urlCheck": false,
+    "es6": false,
+    "enhance": false,
+    "compileHotReLoad": false,
+    "postcss": false,
+    "minified": false,
+    "coverView": true,
+    "autoAudits": false,
+    "newFeature": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "useIsolateContext": true,
+    "nodeModules": false,
+    "useApiHook": true,
+    "useApiHostPro": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "miniprogram",
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  },
+  "requiredPrivateInfos": [
+    "openChannelsActivity",
+    "openChannelsLive"
+  ],
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "file",
+        "value": ".env*"
+      },
+      {
+        "type": "file",
+        "value": "pnpm-lock.yaml"
+      },
+      {
+        "type": "folder",
+        "value": "node_modules"
+      },
+      {
+        "type": "folder",
+        "value": "server"
+      },
+      {
+        "type": "folder",
+        "value": "dist-web"
+      },
+      {
+        "type": "folder",
+        "value": "src/assets"
+      }
+    ]
+  }
+}

@@ -1,0 +1,257 @@
+// ============================================
+// 全局设计规范 - Design Tokens
+// 风格：扁平简洁现代
+// ============================================
+
+// ============ 颜色系统 ============
+// 主色调 - 清新绿色（符合中药材主题）
+$color-primary: #10b981;
+$color-primary-light: #34d399;
+$color-primary-dark: #059669;
+$color-primary-bg: rgba(16, 185, 129, 0.08);
+
+// 辅助色
+$color-secondary: #6366f1;
+$color-secondary-light: #818cf8;
+
+// 语义色
+$color-success: #22c55e;
+$color-warning: #f59e0b;
+$color-error: #ef4444;
+$color-info: #3b82f6;
+
+// 中性色
+$color-text-primary: #1f2937;
+$color-text-secondary: #4b5563;
+$color-text-tertiary: #9ca3af;
+$color-text-placeholder: #d1d5db;
+
+$color-bg-primary: #ffffff;
+$color-bg-secondary: #f9fafb;
+$color-bg-tertiary: #f3f4f6;
+
+$color-border: #e5e7eb;
+$color-border-light: #f3f4f6;
+$color-divider: #e5e7eb;
+
+// ============ 字体系统 ============
+// 标题字号
+$font-size-title-lg: 42rpx;
+$font-size-title: 38rpx;
+$font-size-title-sm: 36rpx;
+
+// 正文字号
+$font-size-body-lg: 30rpx;
+$font-size-body: 28rpx;
+$font-size-body-sm: 26rpx;
+$font-size-body-xs: 24rpx;
+
+// 辅助字号
+$font-size-caption: 22rpx;
+$font-size-mini: 20rpx;
+
+// 字重
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// 行高
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+// ============ 间距系统 ============
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 40rpx;
+$spacing-2xl: 48rpx;
+$spacing-3xl: 64rpx;
+
+// 页面边距
+$page-padding: 32rpx;
+$card-padding: 28rpx;
+$list-item-padding: 24rpx;
+
+// ============ 圆角系统 ============
+$radius-sm: 8rpx;
+$radius-md: 12rpx;
+$radius-lg: 16rpx;
+$radius-xl: 20rpx;
+$radius-2xl: 24rpx;
+$radius-full: 9999rpx;
+
+// ============ 阴影系统 ============
+$shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+$shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+$shadow-primary: 0 4rpx 16rpx rgba(16, 185, 129, 0.2);
+
+// ============ 动效系统 ============
+$transition-fast: 0.15s ease;
+$transition-normal: 0.25s ease;
+$transition-slow: 0.35s ease;
+
+// 缩放比例
+$scale-pressed: 0.97;
+$scale-active: 0.98;
+
+// ============ 图标尺寸 ============
+$icon-xs: 32rpx;
+$icon-sm: 40rpx;
+$icon-md: 48rpx;
+$icon-lg: 56rpx;
+$icon-xl: 64rpx;
+
+// ============ 卡片样式 ============
+@mixin card-base {
+  background: $color-bg-primary;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-sm;
+}
+
+@mixin card-hover {
+  transition: transform $transition-fast, box-shadow $transition-fast;
+  
+  &:active {
+    transform: scale($scale-active);
+    box-shadow: $shadow-md;
+  }
+}
+
+// ============ 列表项样式 ============
+@mixin list-item {
+  display: flex;
+  align-items: center;
+  padding: $list-item-padding $page-padding;
+  background: $color-bg-primary;
+  transition: background-color $transition-fast;
+  
+  &:active {
+    background: $color-bg-tertiary;
+  }
+}
+
+// ============ 按钮样式 ============
+@mixin btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  border-radius: $radius-xl;
+  color: #ffffff;
+  font-size: $font-size-body;
+  font-weight: $font-weight-medium;
+  transition: transform $transition-fast, opacity $transition-fast;
+  
+  &:active {
+    transform: scale($scale-pressed);
+    opacity: 0.9;
+  }
+}
+
+@mixin btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: $color-bg-tertiary;
+  border-radius: $radius-xl;
+  color: $color-text-primary;
+  font-size: $font-size-body;
+  font-weight: $font-weight-medium;
+  transition: transform $transition-fast, background-color $transition-fast;
+  
+  &:active {
+    transform: scale($scale-pressed);
+    background: $color-border;
+  }
+}
+
+@mixin btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: transparent;
+  border: 2rpx solid $color-primary;
+  border-radius: $radius-xl;
+  color: $color-primary;
+  font-size: $font-size-body;
+  font-weight: $font-weight-medium;
+  transition: transform $transition-fast, background-color $transition-fast;
+  
+  &:active {
+    transform: scale($scale-pressed);
+    background: $color-primary-bg;
+  }
+}
+
+// ============ 页面过渡动画 ============
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// ============ 通用工具类 ============
+.text-primary {
+  color: $color-text-primary;
+}
+
+.text-secondary {
+  color: $color-text-secondary;
+}
+
+.text-tertiary {
+  color: $color-text-tertiary;
+}
+
+.bg-primary {
+  background-color: $color-bg-primary;
+}
+
+.bg-secondary {
+  background-color: $color-bg-secondary;
+}
+
+// ============ 页面容器 ============
+.page-container {
+  min-height: 100vh;
+  background: $color-bg-secondary;
+  animation: fadeIn 0.3s ease;
+}
+
+// ============ 安全区域适配 ============
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

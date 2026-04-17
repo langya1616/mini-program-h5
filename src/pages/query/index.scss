@@ -1,0 +1,2031 @@
+.query-page {
+  min-height: 100vh;
+  background: #f9fafb;
+  animation: fadeIn 0.3s ease;
+}
+
+/* 隐藏滚动条 */
+.query-page ::-webkit-scrollbar,
+.content-area::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ============ 左右布局容器 ============ */
+.layout-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* ============ 左侧分类导航 ============ */
+.sidebar {
+  width: 150rpx;
+  background: #ffffff;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1rpx solid #f3f4f6;
+  flex-shrink: 0;
+}
+
+.sidebar-item {
+  padding: 28rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  position: relative;
+  transition: all 0.2s ease;
+  border-left: 4rpx solid transparent;
+}
+
+.sidebar-item:active {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* 选中状态 - 左侧指示条 + 背景色 */
+.sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4rpx;
+}
+
+/* 各类型Tab激活状态 - 不同颜色 */
+.sidebar-item.active.herb {
+  background: rgba(251, 146, 60, 0.1);
+  border-left-color: #fb923c;
+}
+.sidebar-item.active.herb::before {
+  background: #fb923c;
+}
+
+.sidebar-item.active.xianxian {
+  background: rgba(251, 191, 36, 0.1);
+  border-left-color: #fbbf24;
+}
+.sidebar-item.active.xianxian::before {
+  background: #fbbf24;
+}
+
+.sidebar-item.active.gap {
+  background: rgba(139, 92, 246, 0.1);
+  border-left-color: #8b5cf6;
+}
+.sidebar-item.active.gap::before {
+  background: #8b5cf6;
+}
+
+.sidebar-item.active.collection {
+  background: rgba(59, 130, 246, 0.1);
+  border-left-color: #3b82f6;
+}
+.sidebar-item.active.collection::before {
+  background: #3b82f6;
+}
+
+.sidebar-item.active.pharmacopoeia {
+  background: rgba(180, 83, 9, 0.1);
+  border-left-color: #b45309;
+}
+.sidebar-item.active.pharmacopoeia::before {
+  background: #b45309;
+}
+
+.sidebar-icon {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.sidebar-text {
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.sidebar-text.active {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* ============ 右侧内容区域 ============ */
+.content-area {
+  flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.tab-content {
+  padding: 0 8rpx 16rpx;
+  padding-bottom: 140rpx;
+}
+
+/* ============ 顶部标题区 - 圆角卡片化 ============ */
+.header-section {
+  margin: 0 8rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  padding: 36rpx 24rpx 48rpx;
+  border-radius: 24rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8rpx 32rpx rgba(16, 185, 129, 0.25);
+  transition: all 0.3s ease;
+}
+
+/* 各类型头部背景色 */
+.header-section.herb {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  box-shadow: 0 8rpx 32rpx rgba(251, 146, 60, 0.3);
+}
+
+.header-section.xianxian {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 8rpx 32rpx rgba(251, 191, 36, 0.3);
+}
+
+.header-section.gap {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  box-shadow: 0 8rpx 32rpx rgba(139, 92, 246, 0.3);
+}
+
+.header-section.collection {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 8rpx 32rpx rgba(59, 130, 246, 0.3);
+}
+
+.header-section.pharmacopoeia {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  box-shadow: 0 8rpx 32rpx rgba(180, 83, 9, 0.3);
+}
+
+.header-section.yaoxie {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 8rpx 32rpx rgba(16, 185, 129, 0.3);
+}
+
+.header-section::before {
+  content: '';
+  position: absolute;
+  top: -80rpx;
+  right: -40rpx;
+  width: 200rpx;
+  height: 200rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.header-section::after {
+  content: '';
+  position: absolute;
+  bottom: -60rpx;
+  left: -30rpx;
+  width: 160rpx;
+  height: 160rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.header-title {
+  display: block;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  margin-top: 6rpx;
+}
+
+/* ============ 一级Tab：数据来源选择 ============ */
+.primary-tabs-container {
+  margin-top: 20rpx;
+  padding: 0 24rpx;
+}
+
+.primary-tabs {
+  display: flex;
+  background: #f3f4f6;
+  border-radius: 12rpx;
+  padding: 6rpx;
+  gap: 6rpx;
+}
+
+.primary-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 10rpx;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.primary-tab.active {
+  background: #ffffff;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.primary-tab-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.primary-tab-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #6b7280;
+  transition: color 0.3s ease;
+}
+
+.primary-tab.active .primary-tab-text {
+  color: #c2410c;
+}
+
+/* ============ 二级Tab：查询模式选择 ============ */
+.secondary-tabs-container {
+  margin-top: 16rpx;
+  padding: 0 24rpx;
+}
+
+.secondary-tabs {
+  display: flex;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 4rpx;
+  border: 2rpx solid #f3f4f6;
+  gap: 4rpx;
+}
+
+.secondary-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 24rpx;
+  border-radius: 10rpx;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.secondary-tab.active {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  box-shadow: 0 2rpx 8rpx rgba(251, 146, 60, 0.3);
+}
+
+.secondary-tab-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #6b7280;
+  transition: color 0.3s ease;
+}
+
+.secondary-tab.active .secondary-tab-text {
+  color: #ffffff;
+}
+
+/* ============ 模式切换卡片 - 胶囊按钮（趁鲜切制和GAP使用） ============ */
+.mode-switcher {
+  margin: 16rpx 12rpx 0;
+  position: relative;
+  z-index: 10;
+}
+
+.mode-tabs {
+  display: flex;
+  background: #ffffff;
+  padding: 6rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  gap: 6rpx;
+}
+
+.mode-tab {
+  flex: 1;
+  padding: 16rpx 0;
+  text-align: center;
+  border-radius: 10rpx;
+  transition: all 0.2s ease;
+}
+
+.mode-tab:active {
+  transform: scale(0.98);
+}
+
+/* 各类型模式切换按钮颜色 */
+.tab-content:has(.header-section.herb) .mode-tab.active {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  box-shadow: 0 4rpx 12rpx rgba(251, 146, 60, 0.3);
+}
+
+.tab-content:has(.header-section.xianxian) .mode-tab.active {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 4rpx 12rpx rgba(251, 191, 36, 0.3);
+}
+
+.tab-content:has(.header-section.gap) .mode-tab.active {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  box-shadow: 0 4rpx 12rpx rgba(139, 92, 246, 0.3);
+}
+
+.tab-content:has(.header-section.collection) .mode-tab.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
+}
+
+.tab-content:has(.header-section.pharmacopoeia) .mode-tab.active {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  box-shadow: 0 4rpx 12rpx rgba(180, 83, 9, 0.3);
+}
+
+.mode-tab-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.mode-tab.active .mode-tab-text {
+  color: #ffffff;
+}
+
+/* ============ 搜索区域 ============ */
+.search-section {
+  padding: 16rpx;
+}
+
+.search-card {
+  background: #ffffff;
+  border-radius: 18rpx;
+  padding: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.search-field {
+  margin-bottom: 16rpx;
+}
+
+.search-field:last-of-type {
+  margin-bottom: 20rpx;
+}
+
+.search-label {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 12rpx;
+}
+
+.search-label::before {
+  content: '';
+  display: inline-block;
+  width: 6rpx;
+  height: 6rpx;
+  background: #6b7280;
+  border-radius: 50%;
+  margin-right: 8rpx;
+  vertical-align: middle;
+}
+
+/* 道地药材标签圆点 */
+.tab-content:has(.header-section.herb) .search-label::before {
+  background: #fb923c;
+}
+
+/* 趁鲜切制标签圆点 */
+.tab-content:has(.header-section.xianxian) .search-label::before {
+  background: #d97706;
+}
+
+/* GAP基地标签圆点 */
+.tab-content:has(.header-section.gap) .search-label::before {
+  background: #8b5cf6;
+}
+
+/* 饮片集采标签圆点（蓝色） */
+.tab-content:has(.header-section.collection) .search-label::before {
+  background: #3b82f6;
+}
+
+/* 25版药典标签圆点 */
+.tab-content:has(.header-section.pharmacopoeia) .search-label::before {
+  background: #b45309;
+}
+
+/* 食药同源标签圆点（绿色） */
+.tab-content:has(.header-section.yaoxie) .search-label::before {
+  background: #10b981;
+}
+
+/* ============ 暂无数据提示 ============ */
+.no-data-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  text-align: center;
+}
+
+.no-data-icon {
+  font-size: 96rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.5;
+}
+
+.no-data-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #6b7280;
+  margin-bottom: 12rpx;
+}
+
+.no-data-desc {
+  font-size: 24rpx;
+  color: #9ca3af;
+  line-height: 1.6;
+  max-width: 480rpx;
+}
+
+.search-input-box {
+  background: #f9fafb;
+  border-radius: 14rpx;
+  border: 2rpx solid #e5e7eb;
+  padding: 0 20rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.search-input-box:focus-within {
+  border-color: #6b7280;
+  background: #ffffff;
+  box-shadow: 0 0 0 4rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 道地药材输入框焦点 */
+.tab-content:has(.header-section.herb) .search-input-box:focus-within {
+  border-color: #fb923c;
+  box-shadow: 0 0 0 4rpx rgba(251, 146, 60, 0.1);
+}
+
+/* 趁鲜切制输入框焦点 */
+.tab-content:has(.header-section.xianxian) .search-input-box:focus-within {
+  border-color: #d97706;
+  box-shadow: 0 0 0 4rpx rgba(217, 119, 6, 0.1);
+}
+
+/* GAP基地输入框焦点 */
+.tab-content:has(.header-section.gap) .search-input-box:focus-within {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 4rpx rgba(139, 92, 246, 0.1);
+}
+
+/* 饮片集采输入框焦点（蓝色） */
+.tab-content:has(.header-section.collection) .search-input-box:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4rpx rgba(59, 130, 246, 0.1);
+}
+
+/* 25版药典输入框焦点 */
+.tab-content:has(.header-section.pharmacopoeia) .search-input-box:focus-within {
+  border-color: #b45309;
+  box-shadow: 0 0 0 4rpx rgba(180, 83, 9, 0.1);
+}
+
+/* 食药同源输入框焦点（绿色） */
+.tab-content:has(.header-section.yaoxie) .search-input-box:focus-within {
+  border-color: #10b981;
+  box-shadow: 0 0 0 4rpx rgba(16, 185, 129, 0.1);
+}
+
+.search-input {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 28rpx;
+  color: #1f2937;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.search-input::placeholder {
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+.picker-box {
+  background: #f9fafb;
+  border-radius: 14rpx;
+  border: 2rpx solid #e5e7eb;
+  padding: 0 20rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.picker-box:active {
+  border-color: #6b7280;
+  background: #ffffff;
+}
+
+/* 道地药材选择框激活 */
+.tab-content:has(.header-section.herb) .picker-box:active {
+  border-color: #fb923c;
+}
+
+/* 趁鲜切制选择框激活 */
+.tab-content:has(.header-section.xianxian) .picker-box:active {
+  border-color: #d97706;
+}
+
+/* GAP基地选择框激活 */
+.tab-content:has(.header-section.gap) .picker-box:active {
+  border-color: #8b5cf6;
+}
+
+/* 饮片集采选择框激活（蓝色） */
+.tab-content:has(.header-section.collection) .picker-box:active {
+  border-color: #3b82f6;
+}
+
+/* 25版药典选择框激活 */
+.tab-content:has(.header-section.pharmacopoeia) .picker-box:active {
+  border-color: #b45309;
+}
+
+/* 食药同源选择框激活（绿色） */
+.tab-content:has(.header-section.yaoxie) .picker-box:active {
+  border-color: #10b981;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: #1f2937;
+}
+
+.picker-value.placeholder {
+  color: #9ca3af;
+}
+
+.picker-arrow {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+/* ============ 搜索行半宽布局（输入框+按钮同行） ============ */
+.search-row-half {
+  display: flex;
+  flex-direction: row;
+  gap: 16rpx;
+  align-items: flex-end;
+  margin-bottom: 0;
+}
+
+.search-row-input {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-row-input .search-label {
+  margin-bottom: 8rpx;
+}
+
+.search-row-input .search-input-box {
+  height: 80rpx;
+}
+
+.search-row-input .search-input {
+  height: 80rpx;
+  line-height: 80rpx;
+}
+
+.search-row-button {
+  flex-shrink: 0;
+  width: 220rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 道地药材搜索按钮 */
+.tab-content:has(.header-section.herb) .search-row-button {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  box-shadow: 0 4rpx 16rpx rgba(251, 146, 60, 0.3);
+}
+
+/* 趁鲜切制搜索按钮 */
+.tab-content:has(.header-section.xianxian) .search-row-button {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 4rpx 16rpx rgba(251, 191, 36, 0.3);
+}
+
+/* GAP基地搜索按钮 */
+.tab-content:has(.header-section.gap) .search-row-button {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  box-shadow: 0 4rpx 16rpx rgba(139, 92, 246, 0.3);
+}
+
+/* 饮片集采搜索按钮（蓝色） */
+.tab-content:has(.header-section.collection) .search-row-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.3);
+}
+
+/* 25版药典搜索按钮 */
+.tab-content:has(.header-section.pharmacopoeia) .search-row-button {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  box-shadow: 0 4rpx 16rpx rgba(180, 83, 9, 0.3);
+}
+
+/* 食药同源搜索按钮（绿色） */
+.tab-content:has(.header-section.yaoxie) .search-row-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.3);
+}
+
+.search-row-button .search-button-icon {
+  font-size: 28rpx;
+}
+
+.search-row-button .search-button-text {
+  font-size: 26rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 小型查询按钮（图标+查询两个字） */
+.search-row-btn-small {
+  flex-shrink: 0;
+  width: 120rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 全宽查询按钮 */
+.search-button-full {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+  margin-top: 8rpx;
+}
+
+/* 道地药材全宽查询按钮 */
+.tab-content:has(.header-section.herb) .search-button-full {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  box-shadow: 0 4rpx 16rpx rgba(251, 146, 60, 0.3);
+}
+
+/* 趁鲜切制全宽查询按钮 */
+.tab-content:has(.header-section.xianxian) .search-button-full {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 4rpx 16rpx rgba(251, 191, 36, 0.3);
+}
+
+/* GAP基地全宽查询按钮 */
+.tab-content:has(.header-section.gap) .search-button-full {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  box-shadow: 0 4rpx 16rpx rgba(139, 92, 246, 0.3);
+}
+
+/* 饮片集采全宽查询按钮（蓝色） */
+.tab-content:has(.header-section.collection) .search-button-full {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.3);
+}
+
+/* 25版药典全宽查询按钮 */
+.tab-content:has(.header-section.pharmacopoeia) .search-button-full {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  box-shadow: 0 4rpx 16rpx rgba(180, 83, 9, 0.3);
+}
+
+/* 食药同源全宽查询按钮（绿色） */
+.tab-content:has(.header-section.yaoxie) .search-button-full {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.3);
+}
+
+.search-button-full .search-button-icon {
+  font-size: 32rpx;
+}
+
+.search-button-full .search-button-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 道地药材小型查询按钮 */
+.tab-content:has(.header-section.herb) .search-row-btn-small {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  box-shadow: 0 4rpx 16rpx rgba(251, 146, 60, 0.3);
+}
+
+/* 趁鲜切制小型查询按钮 */
+.tab-content:has(.header-section.xianxian) .search-row-btn-small {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 4rpx 16rpx rgba(251, 191, 36, 0.3);
+}
+
+/* GAP基地小型查询按钮 */
+.tab-content:has(.header-section.gap) .search-row-btn-small {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  box-shadow: 0 4rpx 16rpx rgba(139, 92, 246, 0.3);
+}
+
+/* 饮片集采小型查询按钮（蓝色） */
+.tab-content:has(.header-section.collection) .search-row-btn-small {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.3);
+}
+
+/* 25版药典小型查询按钮 */
+.tab-content:has(.header-section.pharmacopoeia) .search-row-btn-small {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  box-shadow: 0 4rpx 16rpx rgba(180, 83, 9, 0.3);
+}
+
+/* 食药同源小型查询按钮（绿色） */
+.tab-content:has(.header-section.yaoxie) .search-row-btn-small {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.3);
+}
+
+.search-row-btn-small .search-btn-icon {
+  font-size: 26rpx;
+}
+
+.search-row-btn-small .search-btn-text {
+  font-size: 26rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.search-button {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  border-radius: 14rpx;
+  padding: 24rpx 0;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 道地药材搜索按钮 */
+.tab-content:has(.header-section.herb) .search-button {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  box-shadow: 0 4rpx 16rpx rgba(251, 146, 60, 0.3);
+}
+
+.tab-content:has(.header-section.herb) .search-button:active {
+  box-shadow: 0 2rpx 10rpx rgba(251, 146, 60, 0.25);
+}
+
+/* 趁鲜切制搜索按钮 */
+.tab-content:has(.header-section.xianxian) .search-button {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 4rpx 16rpx rgba(251, 191, 36, 0.3);
+}
+
+.tab-content:has(.header-section.xianxian) .search-button:active {
+  box-shadow: 0 2rpx 10rpx rgba(251, 191, 36, 0.25);
+}
+
+/* GAP基地搜索按钮 */
+.tab-content:has(.header-section.gap) .search-button {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  box-shadow: 0 4rpx 16rpx rgba(139, 92, 246, 0.3);
+}
+
+.tab-content:has(.header-section.gap) .search-button:active {
+  box-shadow: 0 2rpx 10rpx rgba(139, 92, 246, 0.25);
+}
+
+/* 饮片集采搜索按钮（蓝色） */
+.tab-content:has(.header-section.collection) .search-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.3);
+}
+
+.tab-content:has(.header-section.collection) .search-button:active {
+  box-shadow: 0 2rpx 10rpx rgba(59, 130, 246, 0.25);
+}
+
+/* 25版药典搜索按钮 */
+.tab-content:has(.header-section.pharmacopoeia) .search-button {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  box-shadow: 0 4rpx 16rpx rgba(180, 83, 9, 0.3);
+}
+
+.tab-content:has(.header-section.pharmacopoeia) .search-button:active {
+  box-shadow: 0 2rpx 10rpx rgba(180, 83, 9, 0.25);
+}
+
+/* 食药同源搜索按钮（绿色） */
+.tab-content:has(.header-section.yaoxie) .search-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.3);
+}
+
+.tab-content:has(.header-section.yaoxie) .search-button:active {
+  box-shadow: 0 2rpx 10rpx rgba(16, 185, 129, 0.25);
+}
+
+.search-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.search-button:active {
+  transform: scale(0.98);
+}
+
+.search-button:active::before {
+  left: 100%;
+}
+
+.search-button-icon {
+  font-size: 28rpx;
+}
+
+.search-button-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* 小尺寸搜索按钮（用于饮片集采、25版药典） */
+.search-button-small {
+  min-width: auto;
+  padding: 0 24rpx;
+  height: 88rpx;
+  flex-shrink: 0;
+}
+
+.search-button-small .search-button-icon {
+  font-size: 26rpx;
+}
+
+.search-button-small .search-button-text {
+  font-size: 26rpx;
+}
+
+/* ============ 结果区域 ============ */
+.results-section {
+  padding: 0 16rpx;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0 16rpx;
+}
+
+.results-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.results-count {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+/* 道地药材结果计数 */
+.tab-content:has(.header-section.herb) .results-count {
+  color: #fb923c;
+}
+
+/* 趁鲜切制结果计数 */
+.tab-content:has(.header-section.xianxian) .results-count {
+  color: #d97706;
+}
+
+/* GAP基地结果计数 */
+.tab-content:has(.header-section.gap) .results-count {
+  color: #8b5cf6;
+}
+
+/* 饮片集采结果计数（蓝色） */
+.tab-content:has(.header-section.collection) .results-count {
+  color: #3b82f6;
+}
+
+/* 25版药典结果计数 */
+.tab-content:has(.header-section.pharmacopoeia) .results-count {
+  color: #b45309;
+}
+
+/* 食药同源结果计数（绿色） */
+.tab-content:has(.header-section.yaoxie) .results-count {
+  color: #10b981;
+}
+
+/* ============ 结果卡片 ============ */
+.result-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.result-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 卡片头部 */
+.card-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.05);
+}
+
+/* 道地药材卡片头部 */
+.tab-content:has(.header-section.herb) .card-header {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0%, rgba(249, 115, 22, 0.05) 100%);
+  border-bottom: 1rpx solid rgba(251, 146, 60, 0.1);
+}
+
+/* 趁鲜切制卡片头部 */
+.tab-content:has(.header-section.xianxian) .card-header {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.08) 0%, rgba(245, 158, 11, 0.05) 100%);
+  border-bottom: 1rpx solid rgba(251, 191, 36, 0.1);
+}
+
+/* GAP基地卡片头部 */
+.tab-content:has(.header-section.gap) .card-header {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(124, 58, 237, 0.05) 100%);
+  border-bottom: 1rpx solid rgba(139, 92, 246, 0.1);
+}
+
+/* 饮片集采卡片头部（蓝色） */
+.tab-content:has(.header-section.collection) .card-header {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(37, 99, 235, 0.05) 100%);
+  border-bottom: 1rpx solid rgba(59, 130, 246, 0.1);
+}
+
+/* 25版药典卡片头部 */
+.tab-content:has(.header-section.pharmacopoeia) .card-header {
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.08) 0%, rgba(146, 64, 14, 0.05) 100%);
+  border-bottom: 1rpx solid rgba(180, 83, 9, 0.1);
+}
+
+/* 食药同源卡片头部（绿色） */
+.tab-content:has(.header-section.yaoxie) .card-header {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.05) 100%);
+  border-bottom: 1rpx solid rgba(16, 185, 129, 0.1);
+}
+
+.card-header-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* 道地药材卡片标题颜色 */
+.tab-content:has(.header-section.herb) .card-title {
+  color: #fb923c;
+}
+
+/* 趁鲜切制卡片标题颜色 */
+.tab-content:has(.header-section.xianxian) .card-title {
+  color: #d97706;
+}
+
+/* GAP基地卡片标题颜色 */
+.tab-content:has(.header-section.gap) .card-title {
+  color: #8b5cf6;
+}
+
+/* 饮片集采卡片标题颜色 */
+.tab-content:has(.header-section.collection) .card-title {
+  color: #3b82f6;
+}
+
+/* 药典卡片标题颜色 */
+.tab-content:has(.header-section.pharmacopoeia) .card-title {
+  color: #b45309;
+}
+
+/* 食药同源卡片标题颜色 */
+.tab-content:has(.header-section.yaoxie) .card-title {
+  color: #10b981;
+}
+
+.card-subtitle {
+  font-size: 22rpx;
+  color: #6b7280;
+  margin-top: 4rpx;
+}
+
+/* 卡片内容 */
+.card-content {
+  padding: 20rpx 24rpx;
+}
+
+.card-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.info-item-full {
+  grid-column: span 2;
+}
+
+.info-label {
+  font-size: 22rpx;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+/* 道地药材高亮颜色 */
+.tab-content:has(.header-section.herb) .info-value-highlight {
+  color: #fb923c;
+  font-weight: 600;
+}
+
+/* 趁鲜切制高亮颜色 */
+.tab-content:has(.header-section.xianxian) .info-value-highlight {
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* 默认高亮颜色（绿色） */
+.tab-content:not(:has(.header-section.herb)):not(:has(.header-section.xianxian)) .info-value-highlight {
+  color: #059669;
+  font-weight: 600;
+}
+
+/* ============ GAP基地卡片样式 ============ */
+.gap-result-card {
+  padding: 0;
+}
+
+.gap-card-inner {
+  display: flex;
+  flex-direction: row;
+  padding: 24rpx;
+  gap: 20rpx;
+}
+
+.gap-card-number {
+  flex-shrink: 0;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+}
+
+/* GAP基地卡片数字（紫色） */
+.tab-content:has(.header-section.gap) .gap-card-number {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  box-shadow: 0 4rpx 12rpx rgba(139, 92, 246, 0.3);
+}
+
+.gap-card-number-text {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.gap-card-content {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+}
+
+.gap-card-favorite {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.gap-card-content .card-info-grid {
+  padding-right: 60rpx;
+}
+
+/* 药材标签列表 */
+.herb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.herb-tag {
+  padding: 8rpx 16rpx;
+  border-radius: 10rpx;
+  border: 1rpx solid rgba(0, 0, 0, 0.1);
+}
+
+/* 道地药材标签 */
+.tab-content:has(.header-section.herb) .herb-tag {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.1) 0%, rgba(249, 115, 22, 0.08) 100%);
+  border: 1rpx solid rgba(251, 146, 60, 0.2);
+}
+
+/* 趁鲜切制标签 */
+.tab-content:has(.header-section.xianxian) .herb-tag {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(245, 158, 11, 0.08) 100%);
+  border: 1rpx solid rgba(251, 191, 36, 0.2);
+}
+
+/* GAP基地标签 */
+.tab-content:has(.header-section.gap) .herb-tag {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(124, 58, 237, 0.08) 100%);
+  border: 1rpx solid rgba(139, 92, 246, 0.2);
+}
+
+/* 饮片集采标签（蓝色） */
+.tab-content:has(.header-section.collection) .herb-tag {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.08) 100%);
+  border: 1rpx solid rgba(59, 130, 246, 0.2);
+}
+
+/* 25版药典标签 */
+.tab-content:has(.header-section.pharmacopoeia) .herb-tag {
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.1) 0%, rgba(146, 64, 14, 0.08) 100%);
+  border: 1rpx solid rgba(180, 83, 9, 0.2);
+}
+
+/* 食药同源标签（绿色） */
+.tab-content:has(.header-section.yaoxie) .herb-tag {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.08) 100%);
+  border: 1rpx solid rgba(16, 185, 129, 0.2);
+}
+
+.herb-tag-text {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* 道地药材标签文字 */
+.tab-content:has(.header-section.herb) .herb-tag-text {
+  color: #fb923c;
+}
+
+/* 趁鲜切制标签文字 */
+.tab-content:has(.header-section.xianxian) .herb-tag-text {
+  color: #d97706;
+}
+
+/* GAP基地标签文字 */
+.tab-content:has(.header-section.gap) .herb-tag-text {
+  color: #8b5cf6;
+}
+
+/* 饮片集采标签文字（蓝色） */
+.tab-content:has(.header-section.collection) .herb-tag-text {
+  color: #3b82f6;
+}
+
+/* 25版药典标签文字 */
+.tab-content:has(.header-section.pharmacopoeia) .herb-tag-text {
+  color: #b45309;
+}
+
+/* 食药同源标签文字（绿色） */
+.tab-content:has(.header-section.yaoxie) .herb-tag-text {
+  color: #10b981;
+}
+
+/* ============ 饮片集采样式 ============ */
+.year-selector {
+  margin: -36rpx 24rpx 0;
+  position: relative;
+  z-index: 10;
+}
+
+.year-tabs {
+  display: flex;
+  background: #ffffff;
+  padding: 8rpx;
+  border-radius: 18rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  gap: 12rpx;
+}
+
+.year-tab {
+  flex: 1;
+  padding: 20rpx 0;
+  text-align: center;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+}
+
+.year-tab:active {
+  transform: scale(0.98);
+}
+
+.year-tab.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
+}
+
+.year-tab-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.year-tab.active .year-tab-text {
+  color: #ffffff;
+}
+
+.year-tab-count {
+  display: block;
+  font-size: 20rpx;
+  color: #9ca3af;
+  margin-top: 4rpx;
+}
+
+.year-tab.active .year-tab-count {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 集采卡片 */
+.collection-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.collection-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(37, 99, 235, 0.05) 100%);
+  border-bottom: 1rpx solid rgba(59, 130, 246, 0.1);
+}
+
+.collection-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.collection-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3b82f6;
+}
+
+.collection-code {
+  font-size: 22rpx;
+  color: #6b7280;
+  padding: 4rpx 12rpx;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 8rpx;
+}
+
+.collection-body {
+  padding: 20rpx 24rpx;
+}
+
+.collection-row {
+  display: flex;
+  margin-bottom: 12rpx;
+}
+
+.collection-row:last-child {
+  margin-bottom: 0;
+}
+
+.collection-label {
+  width: 140rpx;
+  font-size: 24rpx;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.collection-value {
+  font-size: 24rpx;
+  color: #1f2937;
+  flex: 1;
+}
+
+.collection-specs {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.specs-title {
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.specs-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.spec-chip {
+  padding: 8rpx 16rpx;
+  background: #f3f4f6;
+  border-radius: 10rpx;
+}
+
+.spec-chip-text {
+  font-size: 22rpx;
+  color: #4b5563;
+}
+
+.spec-chip.active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.08) 100%);
+  border: 1rpx solid rgba(59, 130, 246, 0.2);
+}
+
+.spec-chip.active .spec-chip-text {
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+/* ============ 25版药典样式 ============ */
+.pharmacopoeia-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.pharmacopoeia-header {
+  padding: 24rpx;
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.08) 0%, rgba(146, 64, 14, 0.05) 100%);
+  border-bottom: 1rpx solid rgba(180, 83, 9, 0.1);
+}
+
+.pharmacopoeia-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.pharmacopoeia-source {
+  font-size: 22rpx;
+  color: #6b7280;
+  margin-top: 8rpx;
+}
+
+.pharmacopoeia-body {
+  padding: 24rpx;
+}
+
+.pharmacopoeia-info {
+  padding: 16rpx 20rpx;
+  background: #fafafa;
+  border-radius: 14rpx;
+  margin-bottom: 16rpx;
+}
+
+.pharmacopoeia-info-label {
+  font-size: 22rpx;
+  color: #9ca3af;
+  margin-bottom: 8rpx;
+}
+
+.pharmacopoeia-info-value {
+  font-size: 26rpx;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.pharmacopoeia-summary {
+  padding: 20rpx;
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.05) 0%, rgba(146, 64, 14, 0.03) 100%);
+  border-radius: 14rpx;
+  border-left: 4rpx solid #b45309;
+}
+
+.summary-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #92400e;
+  margin-bottom: 12rpx;
+}
+
+.summary-content {
+  font-size: 26rpx;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+/* ============ 加载和空状态 ============ */
+.loading-container,
+.empty-container {
+  padding: 80rpx 32rpx;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 56rpx;
+  height: 56rpx;
+  border: 4rpx solid #e5e7eb;
+  border-top-color: #6b7280;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 24rpx;
+}
+
+/* 道地药材加载动画 */
+.tab-content:has(.header-section.herb) .loading-spinner {
+  border-top-color: #fb923c;
+}
+
+/* 趁鲜切制加载动画 */
+.tab-content:has(.header-section.xianxian) .loading-spinner {
+  border-top-color: #d97706;
+}
+
+/* GAP基地加载动画 */
+.tab-content:has(.header-section.gap) .loading-spinner {
+  border-top-color: #8b5cf6;
+}
+
+/* 饮片集采加载动画 */
+.tab-content:has(.header-section.collection) .loading-spinner {
+  border-top-color: #3b82f6;
+}
+
+/* 药典加载动画 */
+.tab-content:has(.header-section.pharmacopoeia) .loading-spinner {
+  border-top-color: #b45309;
+}
+
+/* 饮片集采加载动画 */
+.tab-content:has(.header-section.collection) .loading-spinner {
+  border-top-color: #3b82f6;
+}
+
+/* 25版药典加载动画 */
+.tab-content:has(.header-section.pharmacopoeia) .loading-spinner {
+  border-top-color: #b45309;
+}
+
+/* 食药同源加载动画（绿色） */
+.tab-content:has(.header-section.yaoxie) .loading-spinner {
+  border-top-color: #10b981;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #6b7280;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.4;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #9ca3af;
+  margin-bottom: 8rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #d1d5db;
+}
+
+/* ============ 底部安全区 ============ */
+.bottom-spacer {
+  height: 140rpx;
+}
+
+/* ============ 动画 ============ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-card,
+.collection-card,
+.pharmacopoeia-card {
+  animation: slideUp 0.35s ease forwards;
+}
+
+.result-card:nth-child(1),
+.collection-card:nth-child(1),
+.pharmacopoeia-card:nth-child(1) { animation-delay: 0s; }
+.result-card:nth-child(2),
+.collection-card:nth-child(2),
+.pharmacopoeia-card:nth-child(2) { animation-delay: 0.06s; }
+.result-card:nth-child(3),
+.collection-card:nth-child(3),
+.pharmacopoeia-card:nth-child(3) { animation-delay: 0.12s; }
+.result-card:nth-child(4),
+.collection-card:nth-child(4),
+.pharmacopoeia-card:nth-child(4) { animation-delay: 0.18s; }
+.result-card:nth-child(5),
+.collection-card:nth-child(5),
+.pharmacopoeia-card:nth-child(5) { animation-delay: 0.24s; }
+
+/* ============ 页面主题色覆盖 ============ */
+
+/* 趁鲜切制页面 - 橙色系 */
+.page-xianxian {
+  .search-button {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    box-shadow: 0 4rpx 16rpx rgba(249, 115, 22, 0.3);
+  }
+  
+  .search-button:active {
+    box-shadow: 0 2rpx 10rpx rgba(249, 115, 22, 0.25);
+  }
+  
+  .search-row-btn-small {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    box-shadow: 0 4rpx 16rpx rgba(249, 115, 22, 0.3);
+  }
+  
+  .results-count {
+    color: #f97316;
+  }
+  
+  .card-header {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.08) 0%, rgba(234, 88, 12, 0.05) 100%);
+    border-bottom: 1rpx solid rgba(249, 115, 22, 0.1);
+  }
+  
+  .card-title {
+    color: #ea580c;
+  }
+  
+  .info-value-highlight {
+    color: #ea580c;
+  }
+  
+  .herb-tag {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(234, 88, 12, 0.08) 100%);
+    border: 1rpx solid rgba(249, 115, 22, 0.2);
+  }
+  
+  .herb-tag-text {
+    color: #ea580c;
+  }
+  
+  .loading-spinner {
+    border-top-color: #f97316;
+  }
+  
+  .mode-tab.active {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    box-shadow: 0 4rpx 12rpx rgba(249, 115, 22, 0.3);
+  }
+  
+  .picker-box:active {
+    border-color: #f97316;
+  }
+}
+
+/* GAP基地页面 - 蓝色系 */
+.page-gap {
+  .search-button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.3);
+  }
+  
+  .search-button:active {
+    box-shadow: 0 2rpx 10rpx rgba(59, 130, 246, 0.25);
+  }
+  
+  .search-row-btn-small {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.3);
+  }
+  
+  .results-count {
+    color: #3b82f6;
+  }
+  
+  .card-header {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(37, 99, 235, 0.05) 100%);
+    border-bottom: 1rpx solid rgba(59, 130, 246, 0.1);
+  }
+  
+  .card-title {
+    color: #2563eb;
+  }
+  
+  .info-value-highlight {
+    color: #2563eb;
+  }
+  
+  .gap-card-number {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
+  }
+  
+  .herb-tag {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.08) 100%);
+    border: 1rpx solid rgba(59, 130, 246, 0.2);
+  }
+  
+  .herb-tag-text {
+    color: #2563eb;
+  }
+  
+  .loading-spinner {
+    border-top-color: #3b82f6;
+  }
+  
+  .mode-tab.active {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
+  }
+  
+  .picker-box:active {
+    border-color: #3b82f6;
+  }
+}
+
+/* 25版药典页面 - 棕色系 */
+.page-pharmacopoeia {
+  .search-button {
+    background: linear-gradient(135deg, #a16207 0%, #854d0e 100%);
+    box-shadow: 0 4rpx 16rpx rgba(161, 98, 7, 0.3);
+  }
+  
+  .search-button:active {
+    box-shadow: 0 2rpx 10rpx rgba(161, 98, 7, 0.25);
+  }
+  
+  .results-count {
+    color: #a16207;
+  }
+  
+  .pharmacopoeia-header {
+    background: linear-gradient(135deg, rgba(161, 98, 7, 0.08) 0%, rgba(133, 77, 14, 0.05) 100%);
+    border-bottom: 1rpx solid rgba(161, 98, 7, 0.1);
+  }
+  
+  .pharmacopoeia-title {
+    color: #854d0e;
+  }
+  
+  .pharmacopoeia-summary {
+    background: linear-gradient(135deg, rgba(161, 98, 7, 0.05) 0%, rgba(133, 77, 14, 0.03) 100%);
+    border-left: 4rpx solid #a16207;
+  }
+  
+  .summary-title {
+    color: #854d0e;
+  }
+  
+  .loading-spinner {
+    border-top-color: #a16207;
+  }
+}
+
+/* ============ 各类型颜色区分 ============ */
+
+/* 各类型搜索按钮颜色 */
+.tab-content:has(.header-section.herb) .search-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.3);
+}
+
+.tab-content:has(.header-section.xianxian) .search-button {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  box-shadow: 0 4rpx 16rpx rgba(245, 158, 11, 0.3);
+}
+
+.tab-content:has(.header-section.gap) .search-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.3);
+}
+
+.tab-content:has(.header-section.collection) .search-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.3);
+}
+
+.tab-content:has(.header-section.pharmacopoeia) .search-button {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  box-shadow: 0 4rpx 16rpx rgba(180, 83, 9, 0.3);
+}
+
+/* 食药同源页面 - 绿色系 */
+.tab-content:has(.header-section.yaoxie) .search-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.3);
+}
+
+.tab-content:has(.header-section.yaoxie) .search-row-btn-small {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 16rpx rgba(16, 185, 129, 0.3);
+}
+
+/* 侧边栏 - 食药同源激活状态 */
+.sidebar-item.active.yaoxie {
+  background: rgba(16, 185, 129, 0.1);
+  border-left-color: #10b981;
+}
+
+.sidebar-item.active.yaoxie::before {
+  background: #10b981;
+}
+
+/* 食药同源页面主题 */
+.header-section.yaoxie {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 8rpx 32rpx rgba(16, 185, 129, 0.3);
+}
+
+.tab-content:has(.header-section.yaoxie) .search-button:active {
+  box-shadow: 0 2rpx 10rpx rgba(16, 185, 129, 0.25);
+}
+
+.tab-content:has(.header-section.yaoxie) .results-count {
+  color: #10b981;
+}
+
+.tab-content:has(.header-section.yaoxie) .loading-spinner {
+  border-top-color: #10b981;
+}
+
+.tab-content:has(.header-section.yaoxie) .mode-tab.active {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4rpx 12rpx rgba(16, 185, 129, 0.3);
+}
+
+/* ============ 食药同源批次展示样式 ============ */
+
+/* 批次独立区块 */
+.batch-section {
+  margin-bottom: 24rpx;
+}
+
+/* 批次头部 - 醒目设计 */
+.batch-header {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8rpx 32rpx rgba(16, 185, 129, 0.25);
+  margin-bottom: 12rpx;
+}
+
+.batch-header-info {
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.batch-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 10rpx;
+  line-height: 1.3;
+}
+
+.batch-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.batch-meta-item {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.4;
+}
+
+.batch-count-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 16rpx;
+  padding: 12rpx 20rpx;
+  min-width: 100rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.batch-count-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.batch-count-text {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 3rpx;
+}
+
+/* 批次分隔线 - 醒目设计 */
+.batch-divider {
+  height: 6rpx;
+  background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.3) 20%, rgba(16, 185, 129, 0.5) 50%, rgba(16, 185, 129, 0.3) 80%, transparent 100%);
+  margin: 16rpx 0;
+  border-radius: 3rpx;
+}
+
+/* 批次内容区 */
+.batch-content {
+  background: #ffffff;
+  border-radius: 18rpx;
+  padding: 16rpx 12rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 食药同源品种网格 - 一行3个，确保完整显示 */
+.yaoxie-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx 12rpx;
+}
+
+.yaoxie-grid-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 12rpx;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, rgba(5, 150, 105, 0.03) 100%);
+  border: 2rpx solid rgba(16, 185, 129, 0.15);
+  border-radius: 14rpx;
+  transition: all 0.2s ease;
+  min-height: 110rpx;
+}
+
+.yaoxie-grid-item:active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.08) 100%);
+  border-color: rgba(16, 185, 129, 0.3);
+  transform: scale(0.95);
+}
+
+.yaoxie-item-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  text-align: center;
+  width: 100%;
+  padding: 0 4rpx;
+}
+
+.yaoxie-grid-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.3;
+  word-wrap: break-word;
+  word-break: break-all;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.yaoxie-grid-pinyin {
+  font-size: 22rpx;
+  color: #6b7280;
+  font-style: italic;
+  line-height: 1.2;
+  word-wrap: break-word;
+  word-break: break-all;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.batch-empty {
+  padding: 64rpx 32rpx;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+

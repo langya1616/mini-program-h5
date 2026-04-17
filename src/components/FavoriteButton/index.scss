@@ -1,0 +1,19 @@
+.favorite-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  
+  &:active {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+  
+  &.loading {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

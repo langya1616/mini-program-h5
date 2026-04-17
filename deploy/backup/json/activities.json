@@ -1,0 +1,31 @@
+{
+  "tableName": "activities",
+  "description": "展会活动",
+  "columns": [
+    "id",
+    "title",
+    "image_url",
+    "link_url",
+    "description",
+    "sort_order",
+    "created_at",
+    "status",
+    "date",
+    "location"
+  ],
+  "data": [
+    {
+      "id": 3,
+      "title": "中药材产业发展大会",
+      "image_url": "/api/files/uploads/activity-bd0c4074-7070-4032-b578-5fecbf7b2b03.png",
+      "link_url": "https://mp.weixin.qq.com/s/vnQdCeiAWqsDxqHC8K2bKA",
+      "description": null,
+      "sort_order": 0,
+      "created_at": "2026-04-14 10:23:25.98903 +0000 UTC",
+      "status": "ongoing",
+      "date": null,
+      "location": null
+    }
+  ],
+  "count": 1
+}

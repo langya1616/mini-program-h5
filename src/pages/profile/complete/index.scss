@@ -1,0 +1,196 @@
+.complete-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf4 30%, #f9fafb 100%);
+  padding: 32rpx;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ============ 导航栏 - 与采销页面风格一致 ============ */
+.header-section {
+  margin: 0 0 32rpx 0;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  padding: 32rpx 24rpx;
+  border-radius: 24rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(16, 185, 129, 0.3);
+}
+
+.header-section::before {
+  content: '';
+  position: absolute;
+  top: -60rpx;
+  right: -20rpx;
+  width: 160rpx;
+  height: 160rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.header-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  margin-top: 8rpx;
+}
+
+.form-container {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.form-group {
+  margin-bottom: 28rpx;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #4b5563;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.input-wrapper {
+  background: #f9fafb;
+  border-radius: 12rpx;
+  overflow: hidden;
+  border: 1rpx solid #e5e7eb;
+  transition: border-color 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #10b981;
+  background: #ffffff;
+}
+
+.input {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #1f2937;
+  background: transparent;
+  margin: 0;
+  border: none;
+}
+
+.input::placeholder {
+  font-size: 30rpx;
+  color: #9ca3af;
+}
+
+.textarea-wrapper {
+  background: #f9fafb;
+  border-radius: 12rpx;
+  overflow: hidden;
+  border: 1rpx solid #e5e7eb;
+  transition: border-color 0.2s ease;
+}
+
+.textarea-wrapper:focus-within {
+  border-color: #10b981;
+  background: #ffffff;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #1f2937;
+  background: transparent;
+  resize: none;
+  line-height: 1.5;
+}
+
+.textarea::placeholder {
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+/* ============ Picker 选择器样式 ============ */
+.picker-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 24rpx;
+  cursor: pointer;
+}
+
+.picker-text {
+  font-size: 30rpx;
+  flex: 1;
+}
+
+.picker-text.text-gray-900 {
+  color: #1f2937;
+}
+
+.picker-text.text-gray-400 {
+  color: #9ca3af;
+}
+
+.picker-arrow {
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin-left: 16rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 48rpx;
+  box-shadow: 0 8rpx 24rpx rgba(16, 185, 129, 0.25);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+  opacity: 0.95;
+}
+
+.submit-btn.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.submit-btn-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.tips {
+  margin-top: 48rpx;
+  text-align: center;
+}
+
+.tips-text {
+  font-size: 22rpx;
+  color: #9ca3af;
+  line-height: 1.6;
+}

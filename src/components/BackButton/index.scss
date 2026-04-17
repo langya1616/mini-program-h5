@@ -1,0 +1,20 @@
+/* 返回按钮组件样式 */
+.back-btn {
+  position: fixed;
+  top: 24rpx;
+  left: 24rpx;
+  z-index: 1000;
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+  
+  &:active {
+    transform: scale(0.95);
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+  }
+}
